@@ -1,0 +1,3135 @@
+1.>
+1.1.>
+1.1.1>
+
+auth
+
+POST
+/api/login	Api Login
+
+Request body:
+{
+  "username": "seller1",
+  "password": "Test@123"
+}
+
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/login' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "username": "seller1",
+  "password": "Test@123"
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/login
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "token": "UDI0wV-Ol8pHpmc23WGfZjjv6tdBMSoz",
+  "role": "seller",
+  "name": "WholeCart Direct"
+}
+Response headers
+ content-length: 86 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:01:08 GMT,Tue,01 Dec 2026 09:01:09 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+
+
+1.1.2>
+ Wrong User
+
+{
+  "username": "seller11",
+  "password": "Test@123"
+}
+
+
+Curl
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/login' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "username": "seller11",
+  "password": "Test@123"
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/login
+Server response
+Code	Details
+401
+Undocumented
+Error: Unauthorized
+
+Response body
+Download
+{
+  "error": "Wrong username or password"
+}
+Response headers
+ content-length: 38 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:11:50 GMT,Tue,01 Dec 2026 09:11:51 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+1.1.3.> Wrong password
+
+{
+  "username": "seller1",
+  "password": "Test@1231"
+}
+
+
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/login' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "username": "seller1",
+  "password": "Test@1231"
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/login
+Server response
+Code	Details
+401
+Undocumented
+Error: Unauthorized
+
+Response body
+Download
+{
+  "error": "Wrong username or password"
+}
+Response headers
+ content-length: 38 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:13:20 GMT,Tue,01 Dec 2026 09:13:20 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+1.2.> Get ::: GET ::: /api/me		Api Me
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/me' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/me
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "id": 1,
+  "username": "buyer1",
+  "role": "buyer",
+  "display_name": "Spice Route Kitchen"
+}
+Response headers
+ content-length: 80 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:14:38 GMT,Tue,01 Dec 2026 09:14:37 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+2.1>
+catalogue	:::: GET:::/api/categories
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/categories' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/categories
+Server response
+Code	Details
+200	
+Response body
+Download
+[
+  "Grains",
+  "Oils",
+  "Spices",
+  "Dairy",
+  "Beverages",
+  "Aerated Drinks",
+  "Snacks",
+  "Cleaning"
+]
+Response headers
+ content-length: 83 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:05:05 GMT,Tue,01 Dec 2026 09:05:05 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+2.2.>
+GET :: /api/products  	Api Products
+q searches names and SKUs; category browses one category, 24 per page.
+
+2.2.1>
+
+q: Chef's Butter
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products?q=Chef%27s%20Butter' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products?q=Chef%27s%20Butter
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [
+    {
+      "id": 299,
+      "seller_id": 1,
+      "sku": "SKU-0299",
+      "name": "Chef's Butter",
+      "category": "Dairy",
+      "piece_price": "365.00",
+      "case_size": 12,
+      "case_price": "4029.60",
+      "tax_rate": 5,
+      "stock": 286,
+      "active": 1
+    }
+  ],
+  "total": 1,
+  "pages": 1
+}
+Response headers
+ content-length: 212 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:19:20 GMT,Tue,01 Dec 2026 09:19:20 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+P:\PoornaChanraRao\work\API\response_1796116125817.json
+
+
+
+
+2.2.2>
+q: Chef's Butter
+Page: 10
+
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products?q=Chef%27s%20Butter&page=10' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products?q=Chef%27s%20Butter&page=10
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [
+    {
+      "id": 299,
+      "seller_id": 1,
+      "sku": "SKU-0299",
+      "name": "Chef's Butter",
+      "category": "Dairy",
+      "piece_price": "365.00",
+      "case_size": 12,
+      "case_price": "4029.60",
+      "tax_rate": 5,
+      "stock": 286,
+      "active": 1
+    }
+  ],
+  "total": 1,
+  "pages": 1
+}
+Response headers
+ content-length: 212 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:21:37 GMT,Tue,01 Dec 2026 09:21:37 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+Path:  P:\PoornaChanraRao\work\API\response_1796116898699.json
+
+
+
+
+2.2.3>
+q: 
+
+Page: 10
+
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [
+    {
+      "id": 479,
+      "seller_id": 2,
+      "sku": "SKU-0479",
+      "name": "Chef's Banana Chips",
+      "category": "Snacks",
+      "piece_price": "133.33",
+      "case_size": 24,
+      "case_price": "2943.93",
+      "tax_rate": 18,
+      "stock": 478,
+      "active": 1
+    },
+    {
+      "id": 299,
+      "seller_id": 1,
+      "sku": "SKU-0299",
+      "name": "Chef's Butter",
+      "category": "Dairy",
+      "piece_price": "365.00",
+      "case_size": 12,
+      "case_price": "4029.60",
+      "tax_rate": 5,
+      "stock": 286,
+      "active": 1
+    },
+    {
+      "id": 453,
+      "seller_id": 3,
+      "sku": "SKU-0453",
+      "name": "Chef's Club Soda",
+      "category": "Aerated Drinks",
+      "piece_price": "210.00",
+      "case_size": 12,
+      "case_price": "2318.40",
+      "tax_rate": 18,
+      "stock": 53,
+      "active": 1
+    },
+    {
+      "id": 408,
+      "seller_id": 3,
+      "sku": "SKU-0408",
+      "name": "Chef's Cola 300ml",
+      "category": "Aerated Drinks",
+      "piece_price": "89.00",
+      "case_size": 6,
+      "case_price": "491.28",
+      "tax_rate": 18,
+      "stock": 122,
+      "active": 1
+    },
+    {
+      "id": 509,
+      "seller_id": 1,
+      "sku": "SKU-0509",
+      "name": "Chef's Cookies",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 12,
+      "case_price": "2318.40",
+      "tax_rate": 18,
+      "stock": 178,
+      "active": 1
+    },
+    {
+      "id": 233,
+      "seller_id": 2,
+      "sku": "SKU-0233",
+      "name": "Chef's Cumin Seeds",
+      "category": "Spices",
+      "piece_price": "18.00",
+      "case_size": 6,
+      "case_price": "99.36",
+      "tax_rate": 5,
+      "stock": 523,
+      "active": 1
+    },
+    {
+      "id": 522,
+      "seller_id": 2,
+      "sku": "SKU-0522",
+      "name": "Chef's Dishwash Liquid",
+      "category": "Cleaning",
+      "piece_price": "33.33",
+      "case_size": 6,
+      "case_price": "183.98",
+      "tax_rate": 18,
+      "stock": 396,
+      "active": 1
+    },
+    {
+      "id": 534,
+      "seller_id": 1,
+      "sku": "SKU-0534",
+      "name": "Chef's Floor Cleaner",
+      "category": "Cleaning",
+      "piece_price": "45.00",
+      "case_size": 12,
+      "case_price": "496.80",
+      "tax_rate": 18,
+      "stock": 36,
+      "active": 1
+    },
+    {
+      "id": 313,
+      "seller_id": 2,
+      "sku": "SKU-0313",
+      "name": "Chef's Fresh Cream",
+      "category": "Dairy",
+      "piece_price": "62.75",
+      "case_size": 12,
+      "case_price": "692.76",
+      "tax_rate": 5,
+      "stock": 477,
+      "active": 1
+    },
+    {
+      "id": 306,
+      "seller_id": 2,
+      "sku": "SKU-0306",
+      "name": "Chef's Ghee",
+      "category": "Dairy",
+      "piece_price": "210.00",
+      "case_size": 6,
+      "case_price": "1159.20",
+      "tax_rate": 5,
+      "stock": 3,
+      "active": 1
+    },
+    {
+      "id": 428,
+      "seller_id": 3,
+      "sku": "SKU-0428",
+      "name": "Chef's Ginger Ale",
+      "category": "Aerated Drinks",
+      "piece_price": "49.50",
+      "case_size": 12,
+      "case_price": "546.48",
+      "tax_rate": 18,
+      "stock": 25,
+      "active": 1
+    },
+    {
+      "id": 391,
+      "seller_id": 2,
+      "sku": "SKU-0391",
+      "name": "Chef's Iced Tea",
+      "category": "Beverages",
+      "piece_price": "24.00",
+      "case_size": 24,
+      "case_price": "529.92",
+      "tax_rate": 18,
+      "stock": 478,
+      "active": 1
+    },
+    {
+      "id": 411,
+      "seller_id": 3,
+      "sku": "SKU-0411",
+      "name": "Chef's Lemon Soda 300ml",
+      "category": "Aerated Drinks",
+      "piece_price": "24.00",
+      "case_size": 12,
+      "case_price": "264.96",
+      "tax_rate": 18,
+      "stock": 90,
+      "active": 1
+    },
+    {
+      "id": 77,
+      "seller_id": 2,
+      "sku": "SKU-0077",
+      "name": "Chef's Maida",
+      "category": "Grains",
+      "piece_price": "33.33",
+      "case_size": 24,
+      "case_price": "735.93",
+      "tax_rate": 5,
+      "stock": 339,
+      "active": 1
+    },
+    {
+      "id": 145,
+      "seller_id": 1,
+      "sku": "SKU-0145",
+      "name": "Chef's Mustard Oil",
+      "category": "Oils",
+      "piece_price": "365.00",
+      "case_size": 24,
+      "case_price": "8059.20",
+      "tax_rate": 5,
+      "stock": 390,
+      "active": 1
+    },
+    {
+      "id": 337,
+      "seller_id": 3,
+      "sku": "SKU-0337",
+      "name": "Chef's Packaged Water 1L",
+      "category": "Beverages",
+      "piece_price": "365.00",
+      "case_size": 6,
+      "case_price": "2014.80",
+      "tax_rate": 18,
+      "stock": 418,
+      "active": 1
+    },
+    {
+      "id": 288,
+      "seller_id": 2,
+      "sku": "SKU-0288",
+      "name": "Chef's Paneer",
+      "category": "Dairy",
+      "piece_price": "133.33",
+      "case_size": 6,
+      "case_price": "735.98",
+      "tax_rate": 5,
+      "stock": 134,
+      "active": 1
+    },
+    {
+      "id": 101,
+      "seller_id": 1,
+      "sku": "SKU-0101",
+      "name": "Chef's Poha",
+      "category": "Grains",
+      "piece_price": "89.00",
+      "case_size": 6,
+      "case_price": "491.28",
+      "tax_rate": 5,
+      "stock": 479,
+      "active": 1
+    },
+    {
+      "id": 461,
+      "seller_id": 1,
+      "sku": "SKU-0461",
+      "name": "Chef's Potato Chips",
+      "category": "Snacks",
+      "piece_price": "33.33",
+      "case_size": 12,
+      "case_price": "367.96",
+      "tax_rate": 18,
+      "stock": 259,
+      "active": 1
+    },
+    {
+      "id": 194,
+      "seller_id": 1,
+      "sku": "SKU-0194",
+      "name": "Chef's Red Chilli Powder",
+      "category": "Spices",
+      "piece_price": "120.00",
+      "case_size": 12,
+      "case_price": "1324.80",
+      "tax_rate": 5,
+      "stock": 530,
+      "active": 1
+    },
+    {
+      "id": 502,
+      "seller_id": 1,
+      "sku": "SKU-0502",
+      "name": "Chef's Roasted Peanuts",
+      "category": "Snacks",
+      "piece_price": "24.00",
+      "case_size": 6,
+      "case_price": "132.48",
+      "tax_rate": 18,
+      "stock": 216,
+      "active": 1
+    },
+    {
+      "id": 131,
+      "seller_id": 1,
+      "sku": "SKU-0131",
+      "name": "Chef's Sunflower Oil",
+      "category": "Oils",
+      "piece_price": "18.00",
+      "case_size": 12,
+      "case_price": "198.72",
+      "tax_rate": 5,
+      "stock": 108,
+      "active": 1
+    },
+    {
+      "id": 566,
+      "seller_id": 1,
+      "sku": "SKU-0566",
+      "name": "Chef's Tissue Rolls",
+      "category": "Cleaning",
+      "piece_price": "249.99",
+      "case_size": 24,
+      "case_price": "5519.78",
+      "tax_rate": 18,
+      "stock": 424,
+      "active": 1
+    },
+    {
+      "id": 440,
+      "seller_id": 3,
+      "sku": "SKU-0440",
+      "name": "Chef's Tonic Water",
+      "category": "Aerated Drinks",
+      "piece_price": "249.99",
+      "case_size": 6,
+      "case_price": "1379.94",
+      "tax_rate": 18,
+      "stock": 195,
+      "active": 1
+    }
+  ],
+  "total": 558,
+  "pages": 24
+}
+Response headers
+ content-encoding: gzip 
+ content-length: 970 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:24:59 GMT,Tue,01 Dec 2026 09:24:59 GMT 
+ server: uvicorn,uvicorn 
+ vary: Accept-Encoding 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+2.2.4>
+
+q: 
+Page: 10
+category: Snacks
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products?category=Snacks' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products?category=Snacks
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [
+    {
+      "id": 479,
+      "seller_id": 2,
+      "sku": "SKU-0479",
+      "name": "Chef's Banana Chips",
+      "category": "Snacks",
+      "piece_price": "133.33",
+      "case_size": 24,
+      "case_price": "2943.93",
+      "tax_rate": 18,
+      "stock": 478,
+      "active": 1
+    },
+    {
+      "id": 509,
+      "seller_id": 1,
+      "sku": "SKU-0509",
+      "name": "Chef's Cookies",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 12,
+      "case_price": "2318.40",
+      "tax_rate": 18,
+      "stock": 178,
+      "active": 1
+    },
+    {
+      "id": 461,
+      "seller_id": 1,
+      "sku": "SKU-0461",
+      "name": "Chef's Potato Chips",
+      "category": "Snacks",
+      "piece_price": "33.33",
+      "case_size": 12,
+      "case_price": "367.96",
+      "tax_rate": 18,
+      "stock": 259,
+      "active": 1
+    },
+    {
+      "id": 502,
+      "seller_id": 1,
+      "sku": "SKU-0502",
+      "name": "Chef's Roasted Peanuts",
+      "category": "Snacks",
+      "piece_price": "24.00",
+      "case_size": 6,
+      "case_price": "132.48",
+      "tax_rate": 18,
+      "stock": 216,
+      "active": 1
+    },
+    {
+      "id": 506,
+      "seller_id": 1,
+      "sku": "SKU-0506",
+      "name": "Classic Cookies",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 6,
+      "case_price": "1159.20",
+      "tax_rate": 18,
+      "stock": 351,
+      "active": 1
+    },
+    {
+      "id": 476,
+      "seller_id": 1,
+      "sku": "SKU-0476",
+      "name": "Coastal Banana Chips",
+      "category": "Snacks",
+      "piece_price": "45.00",
+      "case_size": 6,
+      "case_price": "248.40",
+      "tax_rate": 18,
+      "stock": 476,
+      "active": 1
+    },
+    {
+      "id": 490,
+      "seller_id": 2,
+      "sku": "SKU-0490",
+      "name": "Coastal Namkeen Mix",
+      "category": "Snacks",
+      "piece_price": "18.00",
+      "case_size": 24,
+      "case_price": "397.44",
+      "tax_rate": 18,
+      "stock": 352,
+      "active": 1
+    },
+    {
+      "id": 464,
+      "seller_id": 1,
+      "sku": "SKU-0464",
+      "name": "Coastal Potato Chips",
+      "category": "Snacks",
+      "piece_price": "249.99",
+      "case_size": 6,
+      "case_price": "1379.94",
+      "tax_rate": 18,
+      "stock": 275,
+      "active": 1
+    },
+    {
+      "id": 472,
+      "seller_id": 2,
+      "sku": "SKU-0472",
+      "name": "Daily Banana Chips",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 12,
+      "case_price": "2318.40",
+      "tax_rate": 18,
+      "stock": 524,
+      "active": 1
+    },
+    {
+      "id": 485,
+      "seller_id": 1,
+      "sku": "SKU-0485",
+      "name": "Daily Namkeen Mix",
+      "category": "Snacks",
+      "piece_price": "365.00",
+      "case_size": 6,
+      "case_price": "2014.80",
+      "tax_rate": 18,
+      "stock": 573,
+      "active": 1
+    },
+    {
+      "id": 466,
+      "seller_id": 1,
+      "sku": "SKU-0466",
+      "name": "Daily Potato Chips",
+      "category": "Snacks",
+      "piece_price": "249.99",
+      "case_size": 12,
+      "case_price": "2759.89",
+      "tax_rate": 18,
+      "stock": 256,
+      "active": 1
+    },
+    {
+      "id": 477,
+      "seller_id": 1,
+      "sku": "SKU-0477",
+      "name": "Farm Banana Chips",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 24,
+      "case_price": "4636.80",
+      "tax_rate": 18,
+      "stock": 172,
+      "active": 1
+    },
+    {
+      "id": 516,
+      "seller_id": 1,
+      "sku": "SKU-0516",
+      "name": "Farm Cookies",
+      "category": "Snacks",
+      "piece_price": "24.00",
+      "case_size": 12,
+      "case_price": "264.96",
+      "tax_rate": 18,
+      "stock": 441,
+      "active": 1
+    },
+    {
+      "id": 492,
+      "seller_id": 1,
+      "sku": "SKU-0492",
+      "name": "Farm Namkeen Mix",
+      "category": "Snacks",
+      "piece_price": "24.00",
+      "case_size": 6,
+      "case_price": "132.48",
+      "tax_rate": 18,
+      "stock": 538,
+      "active": 1
+    },
+    {
+      "id": 505,
+      "seller_id": 2,
+      "sku": "SKU-0505",
+      "name": "Fresh Cookies",
+      "category": "Snacks",
+      "piece_price": "120.00",
+      "case_size": 12,
+      "case_price": "1324.80",
+      "tax_rate": 18,
+      "stock": 450,
+      "active": 1
+    },
+    {
+      "id": 460,
+      "seller_id": 2,
+      "sku": "SKU-0460",
+      "name": "Fresh Potato Chips",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 6,
+      "case_price": "1159.20",
+      "tax_rate": 18,
+      "stock": 128,
+      "active": 1
+    },
+    {
+      "id": 497,
+      "seller_id": 1,
+      "sku": "SKU-0497",
+      "name": "Fresh Roasted Peanuts",
+      "category": "Snacks",
+      "piece_price": "210.00",
+      "case_size": 24,
+      "case_price": "4636.80",
+      "tax_rate": 18,
+      "stock": 66,
+      "active": 1
+    },
+    {
+      "id": 470,
+      "seller_id": 2,
+      "sku": "SKU-0470",
+      "name": "Golden Banana Chips",
+      "category": "Snacks",
+      "piece_price": "33.33",
+      "case_size": 24,
+      "case_price": "735.93",
+      "tax_rate": 18,
+      "stock": 341,
+      "active": 1
+    },
+    {
+      "id": 514,
+      "seller_id": 2,
+      "sku": "SKU-0514",
+      "name": "Golden Cookies",
+      "category": "Snacks",
+      "piece_price": "249.99",
+      "case_size": 12,
+      "case_price": "2759.89",
+      "tax_rate": 18,
+      "stock": 541,
+      "active": 1
+    },
+    {
+      "id": 487,
+      "seller_id": 1,
+      "sku": "SKU-0487",
+      "name": "Golden Namkeen Mix",
+      "category": "Snacks",
+      "piece_price": "133.33",
+      "case_size": 12,
+      "case_price": "1471.96",
+      "tax_rate": 18,
+      "stock": 92,
+      "active": 1
+    },
+    {
+      "id": 463,
+      "seller_id": 2,
+      "sku": "SKU-0463",
+      "name": "Golden Potato Chips",
+      "category": "Snacks",
+      "piece_price": "18.00",
+      "case_size": 24,
+      "case_price": "397.44",
+      "tax_rate": 18,
+      "stock": 410,
+      "active": 1
+    },
+    {
+      "id": 500,
+      "seller_id": 1,
+      "sku": "SKU-0500",
+      "name": "Golden Roasted Peanuts",
+      "category": "Snacks",
+      "piece_price": "249.99",
+      "case_size": 24,
+      "case_price": "5519.78",
+      "tax_rate": 18,
+      "stock": 274,
+      "active": 1
+    },
+    {
+      "id": 480,
+      "seller_id": 1,
+      "sku": "SKU-0480",
+      "name": "Green Banana Chips",
+      "category": "Snacks",
+      "piece_price": "62.75",
+      "case_size": 6,
+      "case_price": "346.38",
+      "tax_rate": 18,
+      "stock": 344,
+      "active": 1
+    },
+    {
+      "id": 515,
+      "seller_id": 2,
+      "sku": "SKU-0515",
+      "name": "Green Cookies",
+      "category": "Snacks",
+      "piece_price": "62.75",
+      "case_size": 12,
+      "case_price": "692.76",
+      "tax_rate": 18,
+      "stock": 403,
+      "active": 1
+    }
+  ],
+  "total": 55,
+  "pages": 3
+}
+Response headers
+ content-encoding: gzip 
+ content-length: 762 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:26:35 GMT,Tue,01 Dec 2026 09:26:35 GMT 
+ server: uvicorn,uvicorn 
+ vary: Accept-Encoding 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+
+2.2.5>
+Wrong Item
+q: XXXXXXXXX
+Page: 
+category: 
+
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products?q=XXXXXXXXX' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products?q=XXXXXXXXX
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [],
+  "total": 0,
+  "pages": 1
+}
+Response headers
+ content-length: 32 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:28:05 GMT,Tue,01 Dec 2026 09:28:04 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+2.2.5>
+Wrong Category
+q: 
+Page: 
+category: Ten
+
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products?category=Ten' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products?category=Ten
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "items": [],
+  "total": 0,
+  "pages": 0
+}
+Response headers
+ content-length: 32 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:28:56 GMT,Tue,01 Dec 2026 09:28:56 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+
+2.2.5>
+Wrong Pages
+q: 
+Page: Ten
+category: 
+
+Please correct the following validation errors and try again.
+For 'page': Value must be an integer.
+
+
+2.3.>
+
+GET	/api/products/{pid}	Api Product
+
+Name			Description
+pid *	=1	
+integer
+(path)
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/products/1' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/products/1
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "id": 1,
+  "seller_id": 2,
+  "sku": "SKU-0001",
+  "name": "Kitchen Basmati Rice",
+  "category": "Grains",
+  "piece_price": "49.50",
+  "case_size": 6,
+  "case_price": "273.24",
+  "tax_rate": 5,
+  "stock": 343,
+  "active": 1
+}
+Response headers
+ content-length: 183 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:33:19 GMT,Tue,01 Dec 2026 09:33:18 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+2.3.>
+Wrong PID: String
+
+GET	/api/products/{pid}	Api Product
+
+Name			Description
+pid *	=X	
+integer
+(path)
+
+3.> 	cart & orders
+
+3.1.> refunds & exchanges
+
+3.1.1> POST::: POST	/api/orders/{oid}/refunds	Api Refund
+
+
+
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/orders/10/refunds' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "type": "string",
+  "items": []
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/orders/10/refunds
+Server response
+Code	Details
+404
+Undocumented
+Error: Not Found
+
+Response body
+Download
+{
+  "error": "Order not found"
+}
+Response headers
+ content-length: 27 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:36:43 GMT,Tue,01 Dec 2026 09:36:44 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+Code	Description
+
+
+
+
+3.1.2> GET	:: /api/orders/{oid}/refunds		Api Refunds
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/orders/1/refunds' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/orders/1/refunds
+Server response
+Code	Details
+404
+Undocumented
+Error: Not Found
+
+Response body
+Download
+{
+  "error": "Order not found"
+}
+Response headers
+ content-length: 27 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:42:14 GMT,Tue,01 Dec 2026 09:42:13 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+4.> invoices & statements
+
+4.1.> inquiries
+
+GET	::	/api/inquiries		Api Inquiries
+
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/inquiries' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/inquiries
+Server response
+Code	Details
+200	
+Response body
+Download
+[]
+Response headers
+ content-length: 2 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:44:10 GMT,Tue,01 Dec 2026 09:44:10 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+
+
+4.2.1> POST::	/api/inquiries	Api Inquiry
+
+
+{
+  "subject": "",
+  "body": "",
+  "order_id": "WC-01036-1"
+}
+
+
+Responses
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/inquiries' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "subject": "",
+  "body": "",
+  "order_id": "WC-01036-1"
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/inquiries
+Server response
+Code	Details
+422	
+Error: Unprocessable Entity
+
+Response body
+Download
+{
+  "detail": [
+    {
+      "type": "int_parsing",
+      "loc": [
+        "body",
+        "order_id"
+      ],
+      "msg": "Input should be a valid integer, unable to parse string as an integer",
+      "input": "WC-01036-1"
+    }
+  ]
+}
+Response headers
+ content-length: 160 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:46:29 GMT,Tue,01 Dec 2026 09:46:28 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+Code	Description
+
+
+
+
+4.2.2> POST::	/api/inquiries	Api Inquiry
+
+Responses
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/inquiries' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "subject": "",
+  "body": "",
+  "order_id": 1036
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/inquiries
+Server response
+Code	Details
+400
+Undocumented
+Error: Bad Request
+
+Response body
+Download
+{
+  "error": "Subject and message are required"
+}
+Response headers
+ content-length: 44 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 09:48:28 GMT,Tue,01 Dec 2026 09:48:28 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+5.> seller
+
+5.1.> operator
+
+5.1.1.> GET :::	/api/admin/settings	Api Settings
+
+
+GET
+/api/seller/orders/{oid}
+Api Seller Order
+
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/seller/orders/1' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/seller/orders/1
+Server response
+Code	Details
+403
+Undocumented
+Error: Forbidden
+
+Response body
+Download
+{
+  "error": "Not allowed for your role"
+}
+Response headers
+ content-length: 37 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 10:06:07 GMT,Tue,01 Dec 2026 10:06:07 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+5.1.> operator
+
+5.1.3.> 
+POST	/api/seller/orders/{oid}/{action}	Api Seller Action
+
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/seller/orders/1037/delivered' \
+  -H 'accept: */*' \
+  -d ''
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/seller/orders/1037/delivered
+Server response
+Code	Details
+403
+Undocumented
+Error: Forbidden
+
+Response body
+Download
+{
+  "error": "Not allowed for your role"
+}
+Response headers
+ content-length: 37 
+ content-type: application/json 
+ date: Tue,01 Dec 2026 10:07:43 GMT,Tue,01 Dec 2026 10:07:43 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+
+cart & orders
+-----------------
+6.1.1.>	GET	/api/cart	Api 
+
+
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [],
+  "net_total": "0"
+}
+Response headers
+ content-length: 28 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:16:28 GMT,Thu,03 Dec 2026 07:16:28 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+6.2.1.>
+
+POST	/api/cart/items		Api Cart Add
+
+{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 1
+}
+
+
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 1
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [
+    {
+      "product_id": 408,
+      "name": "Chef's Cola 300ml",
+      "seller_id": 3,
+      "unit": "case",
+      "qty": 1,
+      "unit_price": "491.28",
+      "tax_rate": 18,
+      "line_net": "491.28",
+      "case_size": 6,
+      "stock": 122
+    }
+  ],
+  "net_total": "491.28"
+}
+Response headers
+ content-length: 196 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:22:28 GMT,Thu,03 Dec 2026 07:22:29 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+6.2.2.>
+
+
+POST	/api/cart/items		Api Cart Add
+
+{
+  "product_id": '408',
+  "unit": "case",
+  "qty": 1
+}
+
+
+Responses
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": '\''408'\'',
+  "unit": "case",
+  "qty": 1
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+422	
+Error: Unprocessable Entity
+
+Response body
+Download
+{
+  "detail": [
+    {
+      "type": "json_invalid",
+      "loc": [
+        "body",
+        18
+      ],
+      "msg": "JSON decode error",
+      "input": {},
+      "ctx": {
+        "error": "Expecting value"
+      }
+    }
+  ]
+}
+Response headers
+ content-length: 125 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:24:24 GMT,Thu,03 Dec 2026 07:24:23 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+==> Suggestion Note: Error Description not proper
+
+
+
+6.2.3.>
+
+
+POST	/api/cart/items		Api Cart Add
+
+{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 80
+}
+
+
+
+Responses
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 80
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [
+    {
+      "product_id": 408,
+      "name": "Chef's Cola 300ml",
+      "seller_id": 3,
+      "unit": "case",
+      "qty": 81,
+      "unit_price": "491.28",
+      "tax_rate": 18,
+      "line_net": "39793.68",
+      "case_size": 6,
+      "stock": 122
+    }
+  ],
+  "net_total": "39793.68"
+}
+Response headers
+ content-length: 201 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:27:16 GMT,Thu,03 Dec 2026 07:27:16 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+
+6.2.4.>
+
+POST	/api/cart/items		Api Cart Add
+
+{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 100
+}
+Info: QTy <1,99>
+
+Responses
+Curl
+
+curl -X 'POST' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 100
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+400
+Undocumented
+Error: Bad Request
+
+Response body
+Download
+{
+  "error": "Quantity must be a whole number from 1 to 99"
+}
+Response headers
+ content-length: 56 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:34:40 GMT,Thu,03 Dec 2026 07:34:41 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+
+6.3.>
+PUT	/api/cart/items	Api Cart Set
+
+
+6.3.1>
+PUT	/api/cart/items	Api Cart Set
+
+{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 77
+}
+
+
+
+Responses
+Curl
+
+curl -X 'PUT' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 77
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [
+    {
+      "product_id": 408,
+      "name": "Chef's Cola 300ml",
+      "seller_id": 3,
+      "unit": "case",
+      "qty": 77,
+      "unit_price": "491.28",
+      "tax_rate": 18,
+      "line_net": "37828.56",
+      "case_size": 6,
+      "stock": 122
+    }
+  ],
+  "net_total": "37828.56"
+}
+Response headers
+ content-length: 201 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:43:49 GMT,Thu,03 Dec 2026 07:43:49 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+6.3.2>
+PUT	/api/cart/items	Api Cart Set
+
+{
+  "product_id": 48,
+  "unit": "case",
+  "qty": 77
+}
+
+Responses
+Curl
+
+curl -X 'PUT' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 48,
+  "unit": "case",
+  "qty": 77
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+404
+Undocumented
+Error: Not Found
+
+Response body
+Download
+{
+  "error": "That item is not in your cart"
+}
+Response headers
+ content-length: 41 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:44:39 GMT,Thu,03 Dec 2026 07:44:39 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+
+6.3.3>
+PUT	/api/cart/items	Api Cart Set
+
+{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 99
+}
+
+
+
+Responses
+Curl
+
+curl -X 'PUT' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+  "product_id": 408,
+  "unit": "case",
+  "qty": 99
+}'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [
+    {
+      "product_id": 408,
+      "name": "Chef's Cola 300ml",
+      "seller_id": 3,
+      "unit": "case",
+      "qty": 99,
+      "unit_price": "491.28",
+      "tax_rate": 18,
+      "line_net": "48636.72",
+      "case_size": 6,
+      "stock": 122
+    }
+  ],
+  "net_total": "48636.72"
+}
+Response headers
+ content-length: 201 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:45:25 GMT,Thu,03 Dec 2026 07:45:25 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+6.4>
+DELETE		/api/cart/items		Api Cart Del
+
+
+product_id = 408
+unit = case
+
+
+Curl
+
+curl -X 'DELETE' \
+  'http://13.200.185.1/c/chandra-57ef77/api/cart/items?product_id=408&unit=case' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/cart/items?product_id=408&unit=case
+Server response
+Code	Details
+200	
+Response body
+Download
+{
+  "lines": [],
+  "net_total": "0"
+}
+Response headers
+ content-length: 28 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 07:49:11 GMT,Thu,03 Dec 2026 07:49:10 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+Suggestion: 
+
+
+
+6.5.> Slots:
+	
+GET	/api/slots	Api Slots
+
+
+
+6.5.1> Future Slots: (Within accepted range)
+	
+GET	/api/slots	Api Slots
+
+date : 12/05/2026	
+
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/slots?date=12%2F05%2F2026' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/slots?date=12%2F05%2F2026
+Server response
+Code	Details
+200	
+Response body
+Download
+[
+  {
+    "date": "12/05/2026",
+    "start": "08:00",
+    "end": "11:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/05/2026",
+    "start": "11:00",
+    "end": "14:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/05/2026",
+    "start": "14:00",
+    "end": "17:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/05/2026",
+    "start": "17:00",
+    "end": "20:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  }
+]
+Response headers
+ content-length: 413 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 08:04:12 GMT,Thu,03 Dec 2026 08:04:13 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+
+
+6.5.2> Future Slots: (above accepted range)
+	
+GET	/api/slots	Api Slots
+
+date : 12/20/2026
+
+
+Responses
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/slots?date=12%2F20%2F2026' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/slots?date=12%2F20%2F2026
+Server response
+Code	Details
+200	
+Response body
+Download
+[
+  {
+    "date": "12/20/2026",
+    "start": "08:00",
+    "end": "11:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/20/2026",
+    "start": "11:00",
+    "end": "14:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/20/2026",
+    "start": "14:00",
+    "end": "17:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  },
+  {
+    "date": "12/20/2026",
+    "start": "17:00",
+    "end": "20:00",
+    "available": false,
+    "reason": "Invalid delivery date"
+  }
+]
+Response headers
+ content-length: 413 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 08:06:03 GMT,Thu,03 Dec 2026 08:06:04 GMT 
+ server: uvicorn,uvicorn 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+
+
+Info: ERROR expected, but PASSED
+
+
+6.5.2> Past Slots: (above accepted range)
+	
+GET	/api/slots	Api Slots
+
+date : 12/01/2026
+
+6.6.> 
+GET	/api/orders	Api Orders
+
+6.6.1> 
+GET	/api/orders	Api Orders
+Curl
+
+curl -X 'GET' \
+  'http://13.200.185.1/c/chandra-57ef77/api/orders' \
+  -H 'accept: */*'
+Request URL
+http://13.200.185.1/c/chandra-57ef77/api/orders
+Server response
+Code	Details
+200	
+Response body
+Download
+[
+  {
+    "id": 43,
+    "number": "WC-01040-1",
+    "checkout_ref": "C1-1796285792-5728",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-12-04",
+    "slot_start": "08:00",
+    "slot_end": "11:00",
+    "created_at": "2026-12-03T13:46:32+05:30",
+    "updated_at": "2026-12-03T13:46:32+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "3679.60",
+    "tax": "662.33",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "4341.93",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 57,
+        "order_id": 43,
+        "product_id": 522,
+        "name": "Chef's Dishwash Liquid",
+        "unit": "case",
+        "qty": 20,
+        "pieces": 120,
+        "unit_price": "183.98",
+        "tax_rate": 18,
+        "line_net": "3679.60"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 42,
+    "number": "WC-01039-1",
+    "checkout_ref": "C1-1796282089-4640",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "cancelled",
+    "slot_date": "2026-12-04",
+    "slot_start": "11:00",
+    "slot_end": "14:00",
+    "created_at": "2026-12-03T12:44:49+05:30",
+    "updated_at": "2026-12-03T12:47:17+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "2318.40",
+    "tax": "417.31",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "2853.71",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 56,
+        "order_id": 42,
+        "product_id": 509,
+        "name": "Chef's Cookies",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "2318.40",
+        "tax_rate": 18,
+        "line_net": "2318.40"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 41,
+    "number": "WC-01038-2",
+    "checkout_ref": "C1-1796021303-1584",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-12-01",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T12:18:23+05:30",
+    "updated_at": "2026-11-30T12:18:23+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "4599.50",
+    "tax": "827.91",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "5427.41",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 55,
+        "order_id": 41,
+        "product_id": 522,
+        "name": "Chef's Dishwash Liquid",
+        "unit": "case",
+        "qty": 25,
+        "pieces": 150,
+        "unit_price": "183.98",
+        "tax_rate": 18,
+        "line_net": "4599.50"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 40,
+    "number": "WC-01038-1",
+    "checkout_ref": "C1-1796021303-1584",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-12-01",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T12:18:23+05:30",
+    "updated_at": "2026-11-30T12:18:23+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "4968.00",
+    "tax": "894.24",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "5862.24",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 54,
+        "order_id": 40,
+        "product_id": 534,
+        "name": "Chef's Floor Cleaner",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 120,
+        "unit_price": "496.80",
+        "tax_rate": 18,
+        "line_net": "4968.00"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 39,
+    "number": "WC-01037-1",
+    "checkout_ref": "C1-1796018695-4400",
+    "buyer_id": 1,
+    "seller_id": 3,
+    "status": "delivered",
+    "slot_date": "2026-12-01",
+    "slot_start": "11:00",
+    "slot_end": "14:00",
+    "created_at": "2026-11-30T11:34:55+05:30",
+    "updated_at": "2026-11-30T11:44:54+05:30",
+    "shipped_at": "2026-11-30T11:44:31+05:30",
+    "delivered_at": "2026-11-30T11:44:54+05:30",
+    "subtotal": "4912.80",
+    "tax": "884.30",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "5797.10",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 53,
+        "order_id": 39,
+        "product_id": 408,
+        "name": "Chef's Cola 300ml",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 60,
+        "unit_price": "491.28",
+        "tax_rate": 18,
+        "line_net": "4912.80"
+      }
+    ],
+    "seller_name": "Coastal Beverages"
+  },
+  {
+    "id": 38,
+    "number": "WC-01036-1",
+    "checkout_ref": "C1-1796005546-8560",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "delivered",
+    "slot_date": "2026-12-01",
+    "slot_start": "11:00",
+    "slot_end": "14:00",
+    "created_at": "2026-11-30T07:55:46+05:30",
+    "updated_at": "2026-11-30T07:57:54+05:30",
+    "shipped_at": "2026-11-30T07:57:17+05:30",
+    "delivered_at": "2026-11-30T07:57:54+05:30",
+    "subtotal": "4029.60",
+    "tax": "201.48",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "4231.08",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 52,
+        "order_id": 38,
+        "product_id": 299,
+        "name": "Chef's Butter",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "4029.60",
+        "tax_rate": 5,
+        "line_net": "4029.60"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 37,
+    "number": "WC-01035-1",
+    "checkout_ref": "C1-1796005042-9600",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T07:47:22+05:30",
+    "updated_at": "2026-11-30T07:47:46+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "4029.60",
+    "tax": "201.48",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "4231.08",
+    "reorder_count": 1,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 51,
+        "order_id": 37,
+        "product_id": 299,
+        "name": "Chef's Butter",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "4029.60",
+        "tax_rate": 5,
+        "line_net": "4029.60"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 36,
+    "number": "WC-01034-1",
+    "checkout_ref": "C1-1796004813-2832",
+    "buyer_id": 1,
+    "seller_id": 3,
+    "status": "delivered",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T07:43:33+05:30",
+    "updated_at": "2026-11-30T11:24:45+05:30",
+    "shipped_at": "2026-11-30T11:24:44+05:30",
+    "delivered_at": "2026-11-30T11:24:45+05:30",
+    "subtotal": "2318.40",
+    "tax": "417.31",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "2853.71",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 50,
+        "order_id": 36,
+        "product_id": 453,
+        "name": "Chef's Club Soda",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "2318.40",
+        "tax_rate": 18,
+        "line_net": "2318.40"
+      }
+    ],
+    "seller_name": "Coastal Beverages"
+  },
+  {
+    "id": 35,
+    "number": "WC-01033-1",
+    "checkout_ref": "C1-1796004628-2416",
+    "buyer_id": 1,
+    "seller_id": 3,
+    "status": "cancelled",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T07:40:28+05:30",
+    "updated_at": "2026-11-30T07:40:38+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "2318.40",
+    "tax": "417.31",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "2853.71",
+    "reorder_count": 1,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 49,
+        "order_id": 35,
+        "product_id": 453,
+        "name": "Chef's Club Soda",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "2318.40",
+        "tax_rate": 18,
+        "line_net": "2318.40"
+      }
+    ],
+    "seller_name": "Coastal Beverages"
+  },
+  {
+    "id": 34,
+    "number": "WC-01032-1",
+    "checkout_ref": "C1-1795982491-9968",
+    "buyer_id": 1,
+    "seller_id": 3,
+    "status": "delivered",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T01:31:31+05:30",
+    "updated_at": "2026-11-30T01:32:33+05:30",
+    "shipped_at": "2026-11-30T01:32:26+05:30",
+    "delivered_at": "2026-11-30T01:32:33+05:30",
+    "subtotal": "4912.80",
+    "tax": "884.30",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "5797.10",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 48,
+        "order_id": 34,
+        "product_id": 408,
+        "name": "Chef's Cola 300ml",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 60,
+        "unit_price": "491.28",
+        "tax_rate": 18,
+        "line_net": "4912.80"
+      }
+    ],
+    "seller_name": "Coastal Beverages"
+  },
+  {
+    "id": 33,
+    "number": "WC-01031-2",
+    "checkout_ref": "C1-1795980879-5936",
+    "buyer_id": 1,
+    "seller_id": 3,
+    "status": "delivered",
+    "slot_date": "2026-11-30",
+    "slot_start": "17:00",
+    "slot_end": "20:00",
+    "created_at": "2026-11-30T01:04:39+05:30",
+    "updated_at": "2026-11-30T01:32:35+05:30",
+    "shipped_at": "2026-11-30T01:32:27+05:30",
+    "delivered_at": "2026-11-30T01:32:35+05:30",
+    "subtotal": "4912.80",
+    "tax": "884.30",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "5797.10",
+    "reorder_count": 2,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 47,
+        "order_id": 33,
+        "product_id": 408,
+        "name": "Chef's Cola 300ml",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 60,
+        "unit_price": "491.28",
+        "tax_rate": 18,
+        "line_net": "4912.80"
+      }
+    ],
+    "seller_name": "Coastal Beverages"
+  },
+  {
+    "id": 32,
+    "number": "WC-01031-1",
+    "checkout_ref": "C1-1795980879-5936",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "cancelled",
+    "slot_date": "2026-11-30",
+    "slot_start": "17:00",
+    "slot_end": "20:00",
+    "created_at": "2026-11-30T01:04:39+05:30",
+    "updated_at": "2026-11-30T01:05:03+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "13855.20",
+    "tax": "692.76",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "14547.96",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 46,
+        "order_id": 32,
+        "product_id": 313,
+        "name": "Chef's Fresh Cream",
+        "unit": "case",
+        "qty": 20,
+        "pieces": 240,
+        "unit_price": "692.76",
+        "tax_rate": 5,
+        "line_net": "13855.20"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 30,
+    "number": "WC-01029-1",
+    "checkout_ref": "C1-1795979456-8352",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T00:40:56+05:30",
+    "updated_at": "2026-11-30T01:03:24+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "3463.80",
+    "tax": "173.19",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "3636.99",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 44,
+        "order_id": 30,
+        "product_id": 313,
+        "name": "Chef's Fresh Cream",
+        "unit": "case",
+        "qty": 5,
+        "pieces": 60,
+        "unit_price": "692.76",
+        "tax_rate": 5,
+        "line_net": "3463.80"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 29,
+    "number": "WC-01028-1",
+    "checkout_ref": "C1-1795978930-6352",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "17:00",
+    "slot_end": "20:00",
+    "created_at": "2026-11-30T00:32:10+05:30",
+    "updated_at": "2026-11-30T01:03:38+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "2484.00",
+    "tax": "447.12",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "3049.12",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 43,
+        "order_id": 29,
+        "product_id": 534,
+        "name": "Chef's Floor Cleaner",
+        "unit": "case",
+        "qty": 5,
+        "pieces": 60,
+        "unit_price": "496.80",
+        "tax_rate": 18,
+        "line_net": "2484.00"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 26,
+    "number": "WC-01025-1",
+    "checkout_ref": "C1-1795977949-6448",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-30T00:15:49+05:30",
+    "updated_at": "2026-11-30T01:03:40+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "4029.60",
+    "tax": "201.48",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "4231.08",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 40,
+        "order_id": 26,
+        "product_id": 299,
+        "name": "Chef's Butter",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "4029.60",
+        "tax_rate": 5,
+        "line_net": "4029.60"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 25,
+    "number": "WC-01024-1",
+    "checkout_ref": "C1-1795976906-6336",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T23:58:26+05:30",
+    "updated_at": "2026-11-30T00:02:22+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "2318.40",
+    "tax": "417.31",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "2853.71",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 39,
+        "order_id": 25,
+        "product_id": 509,
+        "name": "Chef's Cookies",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 12,
+        "unit_price": "2318.40",
+        "tax_rate": 18,
+        "line_net": "2318.40"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 23,
+    "number": "WC-01022-1",
+    "checkout_ref": "C1-1795976523-7808",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T23:52:03+05:30",
+    "updated_at": "2026-11-30T00:02:42+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "3463.80",
+    "tax": "173.19",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "3636.99",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 37,
+        "order_id": 23,
+        "product_id": 313,
+        "name": "Chef's Fresh Cream",
+        "unit": "case",
+        "qty": 5,
+        "pieces": 60,
+        "unit_price": "692.76",
+        "tax_rate": 5,
+        "line_net": "3463.80"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 22,
+    "number": "WC-01021-2",
+    "checkout_ref": "C1-1795965423-8944",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T20:47:03+05:30",
+    "updated_at": "2026-11-30T00:02:43+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "99.36",
+    "tax": "4.97",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "222.33",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 36,
+        "order_id": 22,
+        "product_id": 233,
+        "name": "Chef's Cumin Seeds",
+        "unit": "case",
+        "qty": 1,
+        "pieces": 6,
+        "unit_price": "99.36",
+        "tax_rate": 5,
+        "line_net": "99.36"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 21,
+    "number": "WC-01021-1",
+    "checkout_ref": "C1-1795965423-8944",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T20:47:03+05:30",
+    "updated_at": "2026-11-30T00:02:24+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "24177.60",
+    "tax": "1208.88",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "25386.48",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 35,
+        "order_id": 21,
+        "product_id": 145,
+        "name": "Chef's Mustard Oil",
+        "unit": "case",
+        "qty": 3,
+        "pieces": 72,
+        "unit_price": "8059.20",
+        "tax_rate": 5,
+        "line_net": "24177.60"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 20,
+    "number": "WC-01020-1",
+    "checkout_ref": "C1-1795965362-3248",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "17:00",
+    "slot_end": "20:00",
+    "created_at": "2026-11-29T20:46:02+05:30",
+    "updated_at": "2026-11-30T00:02:43+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "8644.32",
+    "tax": "432.22",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "9076.54",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 34,
+        "order_id": 20,
+        "product_id": 233,
+        "name": "Chef's Cumin Seeds",
+        "unit": "case",
+        "qty": 87,
+        "pieces": 522,
+        "unit_price": "99.36",
+        "tax_rate": 5,
+        "line_net": "8644.32"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 19,
+    "number": "WC-01019-1",
+    "checkout_ref": "C1-1795964837-2992",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T20:37:17+05:30",
+    "updated_at": "2026-11-30T00:02:44+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "76542.18",
+    "tax": "13777.59",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "90319.77",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 33,
+        "order_id": 19,
+        "product_id": 479,
+        "name": "Chef's Banana Chips",
+        "unit": "case",
+        "qty": 26,
+        "pieces": 624,
+        "unit_price": "2943.93",
+        "tax_rate": 18,
+        "line_net": "76542.18"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 18,
+    "number": "WC-01018-1",
+    "checkout_ref": "C1-1795964619-6016",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "11:00",
+    "slot_end": "14:00",
+    "created_at": "2026-11-29T20:33:39+05:30",
+    "updated_at": "2026-11-30T00:02:25+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "40296.00",
+    "tax": "2014.80",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "42310.80",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 32,
+        "order_id": 18,
+        "product_id": 299,
+        "name": "Chef's Butter",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 120,
+        "unit_price": "4029.60",
+        "tax_rate": 5,
+        "line_net": "40296.00"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 17,
+    "number": "WC-01017-1",
+    "checkout_ref": "C1-1795964095-1952",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "11:00",
+    "slot_end": "14:00",
+    "created_at": "2026-11-29T20:24:55+05:30",
+    "updated_at": "2026-11-30T00:02:44+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "5299.20",
+    "tax": "953.86",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "6253.06",
+    "reorder_count": 1,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 31,
+        "order_id": 17,
+        "product_id": 391,
+        "name": "Chef's Iced Tea",
+        "unit": "case",
+        "qty": 10,
+        "pieces": 240,
+        "unit_price": "529.92",
+        "tax_rate": 18,
+        "line_net": "5299.20"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 15,
+    "number": "WC-01015-1",
+    "checkout_ref": "C1-1795963590-2240",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "08:00",
+    "slot_end": "11:00",
+    "created_at": "2026-11-29T20:16:30+05:30",
+    "updated_at": "2026-11-30T00:02:26+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "4450.00",
+    "tax": "222.50",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "4672.50",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 29,
+        "order_id": 15,
+        "product_id": 101,
+        "name": "Chef's Poha",
+        "unit": "piece",
+        "qty": 50,
+        "pieces": 50,
+        "unit_price": "89.00",
+        "tax_rate": 5,
+        "line_net": "4450.00"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 12,
+    "number": "WC-01012-1",
+    "checkout_ref": "C1-1795963382-8576",
+    "buyer_id": 1,
+    "seller_id": 1,
+    "status": "placed",
+    "slot_date": "2026-11-30",
+    "slot_start": "08:00",
+    "slot_end": "11:00",
+    "created_at": "2026-11-29T20:13:02+05:30",
+    "updated_at": "2026-11-30T00:02:28+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "2670.00",
+    "tax": "133.50",
+    "delivery_fee": "100.00",
+    "delivery_fee_tax": "18.00",
+    "total": "2921.50",
+    "reorder_count": 0,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 26,
+        "order_id": 12,
+        "product_id": 101,
+        "name": "Chef's Poha",
+        "unit": "piece",
+        "qty": 30,
+        "pieces": 30,
+        "unit_price": "89.00",
+        "tax_rate": 5,
+        "line_net": "2670.00"
+      }
+    ],
+    "seller_name": "WholeCart Direct"
+  },
+  {
+    "id": 8,
+    "number": "WC-01008-1",
+    "checkout_ref": "C1-1795924171-5776",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "accepted",
+    "slot_date": "2026-11-29",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T09:19:31+05:30",
+    "updated_at": "2026-11-29T19:51:10+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "73598.25",
+    "tax": "13247.69",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "86845.94",
+    "reorder_count": 5,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 20,
+        "order_id": 8,
+        "product_id": 479,
+        "name": "Chef's Banana Chips",
+        "unit": "case",
+        "qty": 25,
+        "pieces": 600,
+        "unit_price": "2943.93",
+        "tax_rate": 18,
+        "line_net": "73598.25"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  },
+  {
+    "id": 7,
+    "number": "WC-01007-1",
+    "checkout_ref": "C1-1795923763-4992",
+    "buyer_id": 1,
+    "seller_id": 2,
+    "status": "cancelled",
+    "slot_date": "2026-11-29",
+    "slot_start": "14:00",
+    "slot_end": "17:00",
+    "created_at": "2026-11-29T09:12:43+05:30",
+    "updated_at": "2026-11-29T09:14:55+05:30",
+    "shipped_at": null,
+    "delivered_at": null,
+    "subtotal": "73598.25",
+    "tax": "13247.69",
+    "delivery_fee": "0.00",
+    "delivery_fee_tax": "0.00",
+    "total": "86845.94",
+    "reorder_count": 9,
+    "version": "1.0",
+    "lines": [
+      {
+        "id": 19,
+        "order_id": 7,
+        "product_id": 479,
+        "name": "Chef's Banana Chips",
+        "unit": "case",
+        "qty": 25,
+        "pieces": 600,
+        "unit_price": "2943.93",
+        "tax_rate": 18,
+        "line_net": "73598.25"
+      }
+    ],
+    "seller_name": "FreshFarm Foods"
+  }
+]
+Response headers
+ content-encoding: gzip 
+ content-type: application/json 
+ date: Thu,03 Dec 2026 08:17:15 GMT,Thu,03 Dec 2026 08:17:16 GMT 
+ server: uvicorn,uvicorn 
+ transfer-encoding: chunked 
+ vary: Accept-Encoding 
+ via: 1.1 Caddy 
+ x-wc-actor: buyer1 
+Responses
+
+
+6.7.> 
+
+PATCH	/api/orders/{oid}	Api Change
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+=============================================================================================================================================================================================================================================
+Schemas:
+-----------
+Body_api_import_api_seller_products_import_post  object
+	*file	string media type: application/octet-stream
+
+CartItem	object
+	*product_id	integer
+	*unit	string
+	*qty	integer
+
+CheckoutIn 
+	*slot_date	string
+	*slot_start	string
+
+HTTPValidationError 	object
+	detail	array<object>
+		Items      object
+			*loc      array<(string | integer)>
+				Items      (string | integer)
+					Any of      (string | integer)
+						#0	string
+						#1	integer
+			*msg	string
+			*type	string
+			input	any
+			ctx	object
+
+
+InquiryIn 	object
+	*subject	string
+	*body	string
+	order_id	(integer | null)
+		Any of	(integer | null)
+			#0	integer
+			#1	null		
+
+LoginIn 	object
+	*username	string
+	*password	string
+
+ProductPatch 	object
+	piece_price      (string | null)
+		Any of      (string | null)
+			#0	string
+			#1	null
+	case_price      (string | null)
+		Any of      (string | null)
+			#0	string
+			#1	null
+	stock      (integer | null)
+		Any of      (integer | null)
+		#0	integer
+			#1	null
+	active      (boolean | null)
+		Any of      (boolean | null)
+			#0 	boolean
+			#1	null
+
+
+RefundIn 	object
+	*type	string
+	items   array<any>
+		Items	any
+		Default	empty array
+
+
+SellerReg 	object
+	*name 	string
+	*gstin	string
+	*email	string
+
+ValidationError 	object
+	*loc     array<(string | integer)>
+		Items	(string | integer)
+			Any of	(string | integer)
+			#0 	string
+			#1	integer
+	*msg	string
+	*type	string
+	input	any
+	ctx	object
+
+
+Note: mandatory items are mentioned with asterisk

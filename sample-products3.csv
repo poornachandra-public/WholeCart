@@ -1,0 +1,7 @@
+sku,name,category,case_size,piece_price,case_price,tax_rate,stock
+SKU-12011,Organic Hill Basmati Rice 15kg,Grains,4,900,3600,5,
+SKU-12012,Organic Classic Cold Coffee 900ml,Beverages,24,80,1920,18,480
+SKU-12013,Organic Village Ghee 2.5L,Dairy,12,750,9000,5,36
+,,,,,,,
+SKU-12014,Organic Daily Floor Cleaner 15L,Cleaning,4,530,2120,18,60
+SKU-12015,Organic Spice Garam Masala 2kg,Spices,10,400,4000,5,90
